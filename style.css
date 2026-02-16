@@ -1,0 +1,229 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1f2937, #111827);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  padding-top: 80px;
+  color: #fff;
+}
+
+/* Title */
+h1 {
+  font-size: 2.5rem;
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+/* Input Group */
+.input-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+#todo-input {
+  width: 320px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  box-shadow: 0 0 8px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+#todo-input:focus {
+  box-shadow: 0 0 10px rgba(255,255,255,0.7);
+  transform: scale(1.02);
+}
+
+#priority-select {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: #fff;
+}
+
+#add-btn {
+  padding: 10px 20px;
+  background: #4e54c8;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+}
+
+#add-btn:hover {
+  background: #8f94fb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.filter-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+.filter-btn.active {
+  background: #4e54c8;
+}
+
+/* Todo List */
+#todo-list {
+  list-style: none;
+  margin-top: 30px;
+  padding: 0;
+  width: 360px;
+  background: #1f2937;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  overflow: hidden;
+  width: 90%; 
+  max-width: 600px;
+  min-width: 320px;
+}
+
+#todo-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.25s ease;
+  word-break: break-word;
+ flex-wrap: wrap;
+}
+
+#todo-list li.completed {
+  opacity: 0.6;
+}
+
+#todo-list li.completed span.todo-text {
+  text-decoration: line-through;
+  color: inherit;
+}
+
+#todo-list li:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+#todo-list li.dragging {
+  opacity: 0.5;
+  background: rgba(255,255,255,0.2);
+  transform: scale(0.98);
+}
+
+/* Checkbox */
+#todo-list input[type="checkbox"] {
+  accent-color: #50fa7b;
+  transform: scale(1.3);
+  margin-right: 10px;
+}
+
+/* Todo Text */
+span.todo-text {
+  flex: 1;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+span.todo-text:hover {
+  color: #a3ffea;
+}
+
+/* Delete Button */
+.delete-btn {
+  background: transparent;
+  color: #ef4444;
+  border: 1px solid rgba(239,68,68,0.4);
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+  background: rgba(239,68,68,0.1);
+}
+
+/* Priority badge - compact, subtle colors */
+.priority-badge {
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: capitalize;
+}
+
+/* High */
+.priority-badge.high {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+/* Medium */
+.priority-badge.medium {
+  background: rgba(234, 179, 8, 0.15);
+  color: #eab308;
+  border: 1px solid rgba(234, 179, 8, 0.4);
+}
+
+/* Low */
+.priority-badge.low {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#todo-list li {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@media (max-width: 480px) {
+  #todo-input { width: 200px; }
+  #todo-list { width: 300px; }
+}
+

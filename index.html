@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TodoList</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header>
+        <h1>My Todo List App</h1>
+    </header>
+
+    <main>
+        <div class="input-group">
+            <input type="text" id="todo-input" placeholder="Enter a todo...">
+            
+            <select id="priority-select">
+                <option value="high">High</option>
+                <option value="medium" selected>Medium</option>
+                <option value="low">Low</option>
+            </select>
+
+            <button id="add-btn">Add</button>
+        </div>
+
+        <div class="filters">
+            <button id="filter-all" class="filter-btn active">All</button>
+            <button id="filter-active" class="filter-btn">Active</button>
+            <button id="filter-completed" class="filter-btn">Completed</button>
+        </div>
+
+        <ul id="todo-list"></ul>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
